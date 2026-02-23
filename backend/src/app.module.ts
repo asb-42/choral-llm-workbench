@@ -1,12 +1,10 @@
-import { Module } from '@nestjs/common';
-import { AudioModule } from './audio/audio.module';
-import { AiModule } from './ai/ai.module';
-import { MusicModule } from './music/music.module';
-import { HarmonizeModule } from './llm/harmonize.module';
-import { LlmModule } from './llm/llm.module';
+import { Module } from "@nestjs/common";
+import { HarmonizeModule } from "./llm/harmonize.module";
+import { LlmModule } from "./llm/llm.module";
+import { ScoreModule } from "./score/score.module";
 
 @Module({
-  imports: [AudioModule, AiModule, MusicModule, HarmonizeModule, LlmModule],
+  imports: [HarmonizeModule, LlmModule, ScoreModule],
   controllers: [],
   providers: [],
 })

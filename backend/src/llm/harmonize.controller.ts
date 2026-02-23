@@ -1,5 +1,5 @@
-import { Controller, Post, Body, Get, Query } from '@nestjs/common';
-import { HarmonizeService } from './harmonize.service';
+import { Controller, Post, Body, Get, Query } from "@nestjs/common";
+import { HarmonizeService } from "./harmonize.service";
 
 export interface HarmonizeRequest {
   scoreId: string;
@@ -7,7 +7,7 @@ export interface HarmonizeRequest {
   tuning?: number;
 }
 
-@Controller('harmonize')
+@Controller("harmonize")
 export class HarmonizeController {
   constructor(private readonly harmonizeService: HarmonizeService) {}
 
@@ -17,28 +17,41 @@ export class HarmonizeController {
     return this.harmonizeService.harmonize(scoreId, prompts, tuning);
   }
 
-  @Post('undo')
+  @Post("undo")
   undo(@Body() body: { scoreId: string }) {
     return this.harmonizeService.undo(body.scoreId);
   }
 
-  @Post('redo')
+  @Post("redo")
   redo(@Body() body: { scoreId: string }) {
     return this.harmonizeService.redo(body.scoreId);
   }
 
-  @Post('generate-audio-per-voice')
-  generateAudioPerVoice(@Body() body: { scoreId: string; voices?: string[]; tuning?: number; duration?: number }) {
+  @Post("generate-audio-per-voice")
+  generateAudioPerVoice(
+    @Body()
+    body: {
+      scoreId: string;
+      voices?: string[];
+      tuning?: number;
+      duration?: number;
+    },
+  ) {
     const { scoreId, voices, tuning, duration } = body;
-    return this.harmonizeService.generateAudioPerVoice(scoreId, voices, tuning, duration);
+    return this.harmonizeService.generateAudioPerVoice(
+      scoreId,
+      voices,
+      tuning,
+      duration,
+    );
   }
 
-  @Get('preview')
-  preview(@Query('scoreId') scoreId: string) {
+  @Get("preview")
+  preview(@Query("scoreId") scoreId: string) {
     return this.harmonizeService.preview(scoreId);
   }
 
-  @Post('reorder-measures')
+  @Post("reorder-measures")
   reorderMeasures(@Body() body: { scoreId: string; order: number[] }) {
     const { scoreId, order } = body;
     return this.harmonizeService.reorderMeasures(scoreId, order);

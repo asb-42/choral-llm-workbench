@@ -1,18 +1,18 @@
-import { NestFactory } from '@nestjs/core';
-import { ValidationPipe } from '@nestjs/common';
-import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import { AppModule } from './app.module';
-import { NestExpressApplication } from '@nestjs/platform-express';
-import * as path from 'path';
-import * as fs from 'fs';
-import * as express from 'express';
+import { NestFactory } from "@nestjs/core";
+import { ValidationPipe } from "@nestjs/common";
+import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
+import { AppModule } from "./app.module";
+import { NestExpressApplication } from "@nestjs/platform-express";
+import * as path from "path";
+import * as fs from "fs";
+import * as express from "express";
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
   // Enable CORS for Vue.js frontend
   app.enableCors({
-    origin: 'http://localhost:5173', // Vue dev server
+    origin: "http://localhost:5173", // Vue dev server
     credentials: true,
   });
 
@@ -20,33 +20,28 @@ async function bootstrap() {
   app.useGlobalPipes(new ValidationPipe());
 
   // API prefix
-  app.setGlobalPrefix('api');
+  app.setGlobalPrefix("api");
 
   // Swagger documentation
   const config = new DocumentBuilder()
-    .setTitle('Choral LLM Workbench API')
-    .setDescription('AI-powered choral music analysis with local LLM integration')
-    .setVersion('1.0')
-    .addTag('audio', 'Audio synthesis and processing')
-    .addTag('ai', 'Ollama LLM integration')
-    .addTag('music', 'MusicXML processing and analysis')
-    .addTag('score', 'Score visualization and editing')
+    .setTitle("Choral LLM Workbench API")
+    .setDescription(
+      "AI-powered choral music analysis with local LLM integration",
+    )
+    .setVersion("1.0")
+    .addTag("audio", "Audio synthesis and processing")
+    .addTag("ai", "Ollama LLM integration")
+    .addTag("music", "MusicXML processing and analysis")
+    .addTag("score", "Score visualization and editing")
     .build();
 
-  SwaggerModule.setup('docs', app, config);
+  const document = SwaggerModule.createDocument(app, config);
+  SwaggerModule.setup("docs", app, document);
 
   // Serve static UI fallback if available
-  const staticUiDir = path.resolve(__dirname, '..', 'frontend', 'static');
+  const staticUiDir = path.resolve(__dirname, "..", "frontend", "static");
   if (fs.existsSync(staticUiDir)) {
-    app.use('/ui', express.static(staticUiDir));
-    app.get('/', (req, res) => {
-      const idx = path.resolve(staticUiDir, 'index.html');
-      if (fs.existsSync(idx)) {
-        res.sendFile(idx);
-      } else {
-        res.status(404).send('UI not found');
-      }
-    });
+    app.use("/ui", express.static(staticUiDir));
   }
 
   const port = process.env.PORT || 3000;
@@ -56,7 +51,7 @@ async function bootstrap() {
   console.log(`📚 API Documentation: http://localhost:${port}/docs`);
 }
 
-bootstrap().catch(err => {
-  console.error('❌ Failed to start application:', err);
+bootstrap().catch((err) => {
+  console.error("❌ Failed to start application:", err);
   process.exit(1);
 });

@@ -1,27 +1,22 @@
-# Choral LLM Workbench - NestJS + Vue.js Architecture
+# Choral LLM Workbench - NestJS Backend
 
 ## 🎯 Project Overview
+
 Professional choral music analysis application with local LLM integration, real-time audio synthesis, and modern web architecture.
 
 ## 🏗️ Architecture
 
 ### Backend (NestJS)
+
 - **Framework**: NestJS with TypeScript
 - **AI Integration**: Local Ollama for music analysis
 - **Audio Processing**: Web Audio API + Tone.js
 - **MusicXML Parsing**: xml2js with TypeScript support
 - **Real-time Features**: WebSockets for live updates
-- **API**: RESTful + WebSocket endpoints
-
-### Frontend (Vue.js 3)
-- **Framework**: Vue.js 3 + Composition API
-- **UI Library**: Element Plus
-- **Audio**: Tone.js + Web Audio API
-- **State Management**: Pinia
-- **Build Tool**: Vite
-- **TypeScript**: Full TypeScript support
+- **API Documentation**: Swagger UI at `/docs`
 
 ### Deployment
+
 - **Desktop App**: Pinokio one-click installer
 - **PWA Ready**: Progressive Web App support
 - **Local First**: No cloud dependencies
@@ -30,164 +25,183 @@ Professional choral music analysis application with local LLM integration, real-
 ## 🚀 Quick Start
 
 ### Prerequisites
-```bash
-# Node.js (>=18.0.0)
-node --version
 
-# Pinokio (for one-click installer)
-curl -L https://github.com/pinokio/pinokio/releases/latest/download/pinokio-install.sh | sh
+```bash
+# Node.js (>=18.0.0) or Bun
+node --version
 
 # Ollama (for local LLM)
 ollama --version
 ```
 
 ### Installation
+
 ```bash
-# Clone repository
-git clone <repository-url>
-cd choral-llm-workbench
+cd backend
 
-# Install dependencies
+# Using npm
 npm install
+npm run start:dev
 
-# Install Pinokio (one-click setup)
-npm run install:desktop
-
-# Start development servers
-npm run dev          # Start both backend and frontend
-npm run dev:backend    # Backend only
-npm run dev:frontend   # Frontend only
+# Using bun
+bun install
+bun run start:dev
 ```
 
-## 🎵 Features
+The API will be available at `http://localhost:3000` and Swagger docs at `http://localhost:3000/docs`.
 
-### Core Functionality
-- ✅ **Local LLM Integration** - Ollama for music analysis
-- ✅ **Real-time Audio Synthesis** - Web Audio API
-- ✅ **MusicXML Processing** - Complete parsing and visualization
-- ✅ **Voice Separation** - Individual track processing
-- ✅ **Configurable Tuning** - 432/440/443 Hz support
-- ✅ **Interactive Score** - Real-time cursor and editing
-- ✅ **Professional Audio** - Real instruments and effects
-
-### Advanced Features
-- 🔄 **Harmonization** - AI-powered voice generation
-- 🎼 **Score Editing** - Interactive notation editing
-- 🎛️ **Instrument Selection** - Multiple instrument sets
-- 🎧 **Audio Effects** - Reverb, chorus, EQ
-- 📊 **Analysis Tools** - Chord progression analysis
-- 📱 **PWA Support** - Mobile and desktop usage
-
-## 📁 Project Structure
+## 📁 Backend Structure
 
 ```
-choral-llm-workbench/
-├── backend/                 # NestJS backend
-│   ├── src/
-│   │   ├── app/          # Application modules
-│   │   ├── audio/        # Audio synthesis service
-│   │   ├── ai/           # Ollama integration
-│   │   ├── music/        # MusicXML processing
-│   │   └── api/          # API controllers
-│   ├── test/             # Backend tests
-│   └── package.json
-├── frontend/               # Vue.js frontend
-│   ├── src/
-│   │   ├── components/  # Vue components
-│   │   ├── composables/ # Vue composables
-│   │   ├── views/       # Page components
-│   │   ├── stores/      # Pinia stores
-│   │   └── assets/      # Static assets
-│   ├── public/          # Static files
-│   ├── package.json
-│   └── vite.config.ts
-├── docs/                 # Documentation
-├── installer/            # Pinokio installer
-├── dist/                # Build output
-└── package.json          # Root package.json
+backend/
+├── src/
+│   ├── app.module.ts        # Main application module
+│   ├── main.ts              # Application entry point
+│   ├── llm/                 # LLM integration module
+│   │   ├── harmonize.controller.ts   # Harmonization endpoints
+│   │   ├── harmonize.service.ts      # Harmonization logic
+│   │   ├── harmonize.module.ts       # Harmonization module
+│   │   ├── llm.controller.ts         # LLM model endpoints
+│   │   └── llm.module.ts             # LLM module
+│   └── score/               # Score module
+│       ├── score.controller.ts       # Score endpoints
+│       └── score.module.ts           # Score module
+├── test/                    # Test files
+│   ├── harmonize.service.spec.ts     # Unit tests
+│   └── harmonize.e2e.spec.ts         # E2E tests
+├── public/                  # Static files
+├── package.json
+├── tsconfig.json            # TypeScript configuration
+└── .eslintrc.json           # ESLint configuration
 ```
 
 ## 🔧 Development
 
-### Backend Development
+### Available Scripts
+
 ```bash
-cd backend
 npm run start          # Production server
-npm run start:dev       # Development with hot reload
-npm run test           # Run tests
+npm run start:dev      # Development with hot reload
+npm run build          # Build for production
+npm run test           # Run Jest tests
 npm run test:watch     # Watch mode
-npm run lint            # ESLint
-npm run typecheck        # TypeScript checking
+npm run test:cov       # Coverage report
+npm run lint           # ESLint
+npm run typecheck      # TypeScript checking
+npm run format         # Prettier formatting
 ```
 
-### Frontend Development
-```bash
-cd frontend
-npm run dev            # Development server
-npm run build          # Production build
-npm run preview        # Preview production build
-npm run test           # Run tests
-npm run lint            # ESLint
-```
+## 🎵 API Endpoints
 
-### Full Stack Development
-```bash
-npm run dev              # Start both backend and frontend
-npm run build            # Build both for production
-npm run test            # Run all tests
-npm run lint            # Lint all code
-```
+### Harmonization (`/api/harmonize`)
 
-## 🎨 UI Components
+- `POST /api/harmonize` - Generate harmonization for a score
+- `POST /api/harmonize/undo` - Undo last harmonization
+- `POST /api/harmonize/redo` - Redo last undone harmonization
+- `POST /api/harmonize/generate-audio-per-voice` - Generate per-voice audio
+- `GET /api/harmonize/preview?scoreId=...` - Preview score order
+- `POST /api/harmonize/reorder-measures` - Reorder measures
 
-### Score Viewer
-- Interactive music notation display
-- Real-time cursor with audio sync
-- Zoom and pan capabilities
-- Click-to-play functionality
-- Measure selection and highlighting
+### LLM (`/api/llm`)
 
-### Audio Controls
-- Individual voice controls (S, A, T, B)
-- Master volume and pan
-- Tuning selection (432/440/443 Hz)
-- Tempo and playback speed control
+- `GET /api/llm/models` - List available LLM models
 
-### AI Integration
-- Ollama model selection
-- Harmonization suggestions
-- Style recommendations
-- Real-time analysis feedback
+### Score (`/api/score`)
 
-## 🔊 Audio Engine
-
-### Synthesis Engine
-- **Web Audio API** - Real-time processing
-- **Tone.js** - Professional synthesis
-- **Sample Libraries** - Multiple instrument sets
-- **Effects Processing** - Reverb, chorus, delay
-
-### Music Processing
-- **MusicXML Parser** - Complete standard support
-- **MIDI Conversion** - Bidirectional conversion
-- **Audio Export** - WAV, MP3, OGG formats
-- **Streaming** - Real-time audio generation
+- `GET /api/score` - Get all scores
+- `GET /api/score/health` - Health check
 
 ## 🤖 AI Integration
 
 ### Ollama Setup
-```typescript
-// Backend AI Service
-@Injectable()
-export class OllamaService {
-  private readonly ollamaUrl = 'http://localhost:11434';
-  async generateHarmony(score: ScoreData): Promise<HarmonyResult> {
-    const response = await fetch(`${this.ollamaUrl}/api/generate`, { method: 'POST', body: JSON.stringify({ model: 'llama3.1', prompt: this.buildHarmonyPrompt(score), stream: false }) });
-    return response.json();
-  }
-}
+
+The backend uses Ollama for local LLM inference. The harmonization service executes:
+
+```bash
+ollama eval <model> --json '<input>'
 ```
 
 ### Available Models
-- **llama3.1** - General purpose music analysis
+
+- **mistral-7b** - Default model for harmonization
+- **ollama-default** - Fallback model
+
+### Configuration
+
+Set the model in `harmonize.service.ts`:
+
+```typescript
+private defaultModel: string = 'mistral-7b';
 ```
+
+## 🧪 Testing
+
+### Running Tests
+
+```bash
+# Run all tests
+npm test
+
+# Run with coverage
+npm run test:cov
+
+# Run e2e tests
+npm run test:e2e
+
+# Watch mode
+npm run test:watch
+```
+
+### Test Structure
+
+- Unit tests are co-located with source files (`*.spec.ts`)
+- E2E tests are in the `test/` directory
+- Tests mock `child_process.execSync` to avoid needing Ollama during testing
+
+## 📝 Recent Updates
+
+### Fixed Issues
+
+- **Module imports**: Removed references to non-existent modules (AudioModule, AiModule, MusicModule)
+- **ScoreController**: Simplified to remove dependencies on missing services
+- **TypeScript configuration**: Added proper `tsconfig.json`
+- **ESLint configuration**: Added `.eslintrc.json` with TypeScript support
+- **Swagger documentation**: Fixed `SwaggerModule.createDocument` usage
+- **Package dependencies**: Added `@nestjs/swagger`, `rimraf`, removed duplicate `web-audio-api`
+
+### Code Quality
+
+- All TypeScript errors resolved
+- ESLint passes with no warnings
+- All 7 tests pass
+
+## 📦 Dependencies
+
+### Production
+
+- `@nestjs/common`, `@nestjs/core` - NestJS framework
+- `@nestjs/swagger` - API documentation
+- `@nestjs/websockets`, `@nestjs/platform-socket.io` - WebSocket support
+- `axios` - HTTP client
+- `xml2js` - MusicXML parsing
+- `tone`, `web-audio-api` - Audio processing
+- `class-validator`, `class-transformer` - DTO validation
+
+### Development
+
+- `typescript` - TypeScript compiler
+- `jest`, `ts-jest` - Testing framework
+- `eslint`, `prettier` - Code quality
+- `ts-node`, `ts-loader` - TypeScript execution
+
+## 🔒 Storage
+
+The application stores data in the `storage/` directory:
+
+- `storage/undo_redo/` - Undo/redo state JSON files
+- `storage/scores/` - MusicXML score files
+- `storage/voices/` - Per-voice audio files
+
+## 📜 License
+
+MIT License - see LICENSE file for details.

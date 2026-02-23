@@ -1,15 +1,15 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get } from "@nestjs/common";
 
-@Controller('llm')
+@Controller("llm")
 export class LlmController {
-  @Get('models')
+  @Get("models")
   getModels() {
     // Minimal static catalog; in Phase 3 this can call Ollama CLI to list models
     return {
       models: [
-        { name: 'ollama-default', provider: 'ollama', model: 'default' },
-        { name: 'mistral-7b', provider: 'ollama', model: 'mistral-7b' }
-      ]
+        { name: "ollama-default", provider: "ollama", model: "default" },
+        { name: "mistral-7b", provider: "ollama", model: "mistral-7b" },
+      ],
     };
   }
 }
